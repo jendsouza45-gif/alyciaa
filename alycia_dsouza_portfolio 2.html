@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alycia Dsouza — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream:     #f5ede0;
+      --beige:     #e8d5b7;
+      --sand:      #d4b896;
+      --warm:      #c4a47c;
+      --brown:     #8b6340;
+      --dark:      #4a3728;
+      --ink:       #2e1f14;
+      --gold:      #c9964a;
+      --gold-light:#e8c07a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: rgba(245,237,224,0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--sand);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--dark);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brown);
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      background: radial-gradient(ellipse at 60% 40%, #e8d5b7 0%, #f5ede0 60%, #ecdcc8 100%);
+      overflow: hidden;
+    }
+
+    /* decorative circles */
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 520px; height: 520px;
+      border-radius: 50%;
+      border: 1px solid rgba(139,99,64,0.18);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse 6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 0.6; }
+      50%      { transform: translate(-50%,-50%) scale(1.07); opacity: 1; }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+      animation: fadeUp 1s 0.2s both;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.8rem, 9vw, 7.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--dark);
+      letter-spacing: 0.02em;
+      animation: fadeUp 1s 0.4s both;
+    }
+    .hero-name span { font-style: italic; color: var(--brown); }
+
+    .hero-tagline {
+      margin-top: 1.6rem;
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--brown);
+      letter-spacing: 0.06em;
+      animation: fadeUp 1s 0.6s both;
+    }
+
+    .hero-divider {
+      margin: 2.2rem auto;
+      width: 60px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      animation: fadeUp 1s 0.8s both;
+    }
+
+    .hero-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--brown);
+      max-width: 520px;
+      animation: fadeUp 1s 1s both;
+    }
+
+    .hero-scroll {
+      margin-top: 3.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      animation: fadeUp 1s 1.2s both;
+    }
+    .hero-scroll span {
+      font-size: 0.65rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--warm);
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollDrop 2s ease-in-out infinite;
+    }
+    @keyframes scrollDrop {
+      0%   { transform: scaleY(0); transform-origin: top; opacity: 0; }
+      50%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+      100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .section-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 400;
+      color: var(--dark);
+      line-height: 1.15;
+      margin-bottom: 2.6rem;
+    }
+    .section-title em { font-style: italic; color: var(--brown); }
+
+    /* ─── ABOUT ─── */
+    #about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-frame {
+      width: 100%;
+      aspect-ratio: 3/4;
+      border-radius: 2px;
+      background: linear-gradient(135deg, var(--beige) 0%, var(--sand) 60%, var(--warm) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      color: var(--brown);
+      position: relative;
+      overflow: hidden;
+    }
+    .about-frame::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 12px,
+        rgba(139,99,64,0.06) 12px,
+        rgba(139,99,64,0.06) 13px
+      );
+    }
+    .about-frame-border {
+      position: absolute;
+      top: 14px; left: 14px; right: -14px; bottom: -14px;
+      border: 1px solid var(--sand);
+      border-radius: 2px;
+      z-index: -1;
+    }
+    .about-text p {
+      color: var(--dark);
+      margin-bottom: 1.2rem;
+      font-size: 0.97rem;
+    }
+    .about-text strong { font-weight: 500; color: var(--brown); }
+
+    /* ─── SKILLS ─── */
+    #skills { background: transparent; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+    }
+    .skill-card {
+      background: linear-gradient(135deg, rgba(232,213,183,0.5) 0%, rgba(212,184,150,0.3) 100%);
+      border: 1px solid var(--sand);
+      border-radius: 4px;
+      padding: 2.4rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .skill-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(74,55,40,0.12);
+    }
+    .skill-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: linear-gradient(to bottom, var(--gold), var(--warm));
+    }
+    .skill-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .skill-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .skill-desc {
+      font-size: 0.88rem;
+      color: var(--brown);
+      line-height: 1.7;
+    }
+
+    /* ─── GOALS ─── */
+    #goals { background: var(--beige); padding: 6rem 4rem; max-width: 100%; }
+    #goals .inner { max-width: 1100px; margin: 0 auto; }
+
+    .goals-list { counter-reset: goal; display: flex; flex-direction: column; gap: 1.4rem; }
+    .goal-item {
+      display: flex; align-items: flex-start; gap: 2rem;
+      background: rgba(245,237,224,0.7);
+      border: 1px solid var(--sand);
+      border-radius: 4px;
+      padding: 2rem 2.4rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+      counter-increment: goal;
+    }
+    .goal-item:hover {
+      transform: translateX(8px);
+      box-shadow: -4px 0 0 var(--gold), 0 8px 30px rgba(74,55,40,0.08);
+    }
+    .goal-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--sand);
+      line-height: 1;
+      min-width: 40px;
+    }
+    .goal-text strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--dark);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .goal-text p { font-size: 0.9rem; color: var(--brown); }
+
+    /* ─── ACHIEVEMENTS ─── */
+    #achievements { }
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+    }
+    .ach-card {
+      text-align: center;
+      padding: 3rem 1.8rem;
+      border: 1px solid var(--sand);
+      border-radius: 4px;
+      background: linear-gradient(160deg, var(--cream) 0%, var(--beige) 100%);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s ease;
+    }
+    .ach-card:hover { transform: scale(1.03); }
+    .ach-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--warm), var(--gold), var(--warm));
+    }
+    .ach-medal {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .ach-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    .ach-desc {
+      font-size: 0.88rem;
+      color: var(--brown);
+      line-height: 1.7;
+    }
+
+    /* ─── TRAVEL BANNER ─── */
+    #travel {
+      max-width: 100%;
+      padding: 0;
+      margin: 0;
+    }
+    .travel-inner {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--brown) 60%, var(--warm) 100%);
+      padding: 6rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .travel-inner::before {
+      content: '✦ ✦ ✦ ✦ ✦';
+      position: absolute; top: 1.5rem; left: 50%;
+      transform: translateX(-50%);
+      color: rgba(201,150,74,0.4);
+      font-size: 0.9rem;
+      letter-spacing: 1rem;
+    }
+    .travel-inner::after {
+      content: '✦ ✦ ✦ ✦ ✦';
+      position: absolute; bottom: 1.5rem; left: 50%;
+      transform: translateX(-50%);
+      color: rgba(201,150,74,0.4);
+      font-size: 0.9rem;
+      letter-spacing: 1rem;
+    }
+    .travel-subtitle {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+    }
+    .travel-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 300;
+      color: var(--cream);
+      font-style: italic;
+      line-height: 1.2;
+      max-width: 700px;
+      margin: 0 auto 1.5rem;
+    }
+    .travel-body {
+      color: rgba(245,237,224,0.75);
+      font-size: 0.95rem;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .destinations {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      margin-top: 2.4rem;
+    }
+    .dest-tag {
+      background: rgba(245,237,224,0.1);
+      border: 1px solid rgba(201,150,74,0.4);
+      color: var(--gold-light);
+      padding: 0.4rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      transition: background 0.3s;
+    }
+    .dest-tag:hover { background: rgba(201,150,74,0.2); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--ink);
+      color: rgba(245,237,224,0.5);
+      text-align: center;
+      padding: 3rem 2rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+    }
+    footer strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      color: var(--cream);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    footer .gold { color: var(--gold); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 780px) {
+      nav { padding: 1.2rem 1.6rem; }
+      .nav-links { gap: 1.2rem; }
+      #about { grid-template-columns: 1fr; gap: 2.5rem; }
+      .skills-grid, .achievements-grid { grid-template-columns: 1fr; }
+      #goals { padding: 4rem 1.6rem; }
+      .travel-inner { padding: 4rem 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero" class="nav-logo">Alycia Dsouza</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#goals">Goals</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <p class="hero-eyebrow">Portfolio · Creative Soul · World Explorer</p>
+    <h1 class="hero-name">Alycia<br><span>Dsouza</span></h1>
+    <p class="hero-tagline">Singer &nbsp;·&nbsp; Writer &nbsp;·&nbsp; Traveller &nbsp;·&nbsp; Leader</p>
+    <div class="hero-divider"></div>
+    <p class="hero-quote">"She wasn't made for ordinary things — she was made for everything."</p>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-img-wrap">
+      <div class="about-frame">✦</div>
+      <div class="about-frame-border"></div>
+    </div>
+    <div class="about-text">
+      <p class="section-label">Who I Am</p>
+      <h2 class="section-title">A Creative at<br><em>Heart & Soul</em></h2>
+      <p>
+        Hello! I'm <strong>Alycia Dsouza</strong> — a passionate creative who believes that life is too vast and too beautiful to remain within borders. I am driven by an insatiable curiosity about the world and an unwavering desire to <strong>make a meaningful impact</strong>.
+      </p>
+      <p>
+        From singing my heart out on stage to penning thoughts that resonate deeply, from soaring through the skies in a paraglider to mastering Karate — every experience has shaped me into who I am today: <strong>bold, ambitious, and endlessly curious</strong>.
+      </p>
+      <p>
+        I aspire to touch every corner of the globe, understand every culture, and contribute meaningfully to the <strong>field of psychology and human well-being</strong>.
+      </p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">What I Bring</p>
+    <h2 class="section-title">Core <em>Skills</em></h2>
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <span class="skill-icon">🎵</span>
+        <div class="skill-name">Singing</div>
+        <p class="skill-desc">A melodious voice that has graced numerous stages and competitions, earning recognition and applause. Music is not just a skill — it is her language of emotion and expression.</p>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">✒️</span>
+        <div class="skill-name">Writing</div>
+        <p class="skill-desc">A thoughtful wordsmith who weaves stories, ideas, and perspectives into compelling narratives. Writing is her way of connecting with the world — one word at a time.</p>
+      </div>
+
+      <div class="skill-card">
+        <span class="skill-icon">💬</span>
+        <div class="skill-name">Communication</div>
+        <p class="skill-desc">An articulate and empathetic communicator who builds bridges between people. Whether speaking or listening, she makes every conversation count and every person feel heard.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GOALS -->
+  <section id="goals" style="max-width:100%; padding:0; margin:0;">
+    <div class="inner" style="padding: 5rem 2rem;">
+      <p class="section-label">Vision & Ambition</p>
+      <h2 class="section-title">Goals That <em>Drive Me</em></h2>
+      <div class="goals-list">
+
+        <div class="goal-item">
+          <div class="goal-num">01</div>
+          <div class="goal-text">
+            <strong>Make a Difference in Psychology</strong>
+            <p>Alycia is deeply passionate about mental health and the human mind. Her goal is to contribute meaningfully to the psychology community — breaking stigmas, fostering awareness, and supporting well-being for all.</p>
+          </div>
+        </div>
+
+        <div class="goal-item">
+          <div class="goal-num">02</div>
+          <div class="goal-text">
+            <strong>Travel the Entire World</strong>
+            <p>Every culture, every language, every landscape — Alycia's vision is to experience it all. Travelling isn't just a hobby; it is a lifelong commitment to understanding humanity in its most authentic form.</p>
+          </div>
+        </div>
+
+        <div class="goal-item">
+          <div class="goal-num">03</div>
+          <div class="goal-text">
+            <strong>Mastery in Multitasking & Leadership</strong>
+            <p>A natural leader who believes in doing more and inspiring others to do the same. Alycia aims to perfect the art of managing multiple pursuits simultaneously while guiding teams with grace and vision.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <p class="section-label">Milestones</p>
+    <h2 class="section-title">Proud <em>Achievements</em></h2>
+    <div class="achievements-grid">
+
+      <div class="ach-card">
+        <span class="ach-medal">🥈</span>
+        <div class="ach-title">Silver Medal — Karate</div>
+        <p class="ach-desc">Demonstrating discipline, focus, and strength, Alycia earned a prestigious Silver Medal in Karate — a testament to her dedication and martial spirit.</p>
+      </div>
+
+      <div class="ach-card">
+        <span class="ach-medal">🏆</span>
+        <div class="ach-title">Multiple Singing Awards</div>
+        <p class="ach-desc">Her voice has captivated audiences and judges alike, earning her numerous prizes across singing competitions — a recognition of her extraordinary musical talent.</p>
+      </div>
+
+      <div class="ach-card">
+        <span class="ach-medal">🪂</span>
+        <div class="ach-title">Paragliding Certificate</div>
+        <p class="ach-desc">Fearless and free-spirited, Alycia soared through the open skies and earned her paragliding certificate — proving that she will always reach for the heights.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TRAVEL BANNER -->
+  <section id="travel">
+    <div class="travel-inner">
+      <p class="travel-subtitle">The World Is Her Canvas</p>
+      <h2 class="travel-heading">"Not all those who wander are lost — some are just finding themselves."</h2>
+      <p class="travel-body">From the misty mountains of the Himalayas to the sun-kissed shores of the Mediterranean, Alycia's soul yearns for every corner of this beautiful earth. She seeks not just destinations, but stories, flavours, and the heartbeat of every culture she encounters.</p>
+      <div class="destinations">
+        <span class="dest-tag">🗺️ Asia</span>
+        <span class="dest-tag">🏔️ Europe</span>
+        <span class="dest-tag">🌅 Africa</span>
+        <span class="dest-tag">🌊 Oceania</span>
+        <span class="dest-tag">🏜️ Americas</span>
+        <span class="dest-tag">❄️ Antarctica</span>
+        <span class="dest-tag">🌸 Japan</span>
+        <span class="dest-tag">🕌 Morocco</span>
+        <span class="dest-tag">🏛️ Greece</span>
+        <span class="dest-tag">🎭 France</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <strong>Alycia Dsouza</strong>
+    <p>Crafted with <span class="gold">♥</span> &nbsp;·&nbsp; Singer &nbsp;·&nbsp; Writer &nbsp;·&nbsp; Explorer &nbsp;·&nbsp; Leader</p>
+    <p style="margin-top:0.8rem; font-size:0.75rem;">© 2025 Alycia Dsouza. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
